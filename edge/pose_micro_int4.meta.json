@@ -1,0 +1,9 @@
+{
+  "arch": "Micro(d=64,L=1,H=2,graph) int4-QAT",
+  "params": 75237,
+  "int4_weight_bytes": 20352,
+  "int4_weight_kb": 19.88,
+  "deployed_int4_pck20": 74.083,
+  "protocol": "MM-Fi random_split seed0",
+  "int4_sha256": "c03eeba208b9cbe89fc7ae8b242675c245c60008b1062c8d0693cadb0700664f"
+}
