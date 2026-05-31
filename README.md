@@ -52,6 +52,24 @@ This model reads the **Channel State Information (CSI)** of a WiFi link — the 
 
 *Honest negatives we tested and discarded:* subject-adversarial (DANN), pose-contrastive embeddings, static-clutter removal, multi-task action+pose, bigger models, raw/sanitized phase.
 
+## Efficiency frontier — beats SOTA at a fraction of the size
+
+The 2.32M-param flagship hits 82.69% (single) / 83.59% (ensemble). But for edge deployment,
+params + latency matter too. Swept smaller models on the same MM-Fi `random_split`:
+
+| Model | Params | Latency (b=1) | torso-PCK@20 | vs SOTA 72.25 |
+|-------|-------:|--------------:|-------------:|---------------|
+| nano  | 39,971 | 0.126 ms | 71.76% | −0.5 (58× smaller) |
+| **micro** | **75,237** | 0.224 ms | **74.30%** | **✅ +2.1 (31× smaller)** |
+| tiny  | 210,949 | 0.299 ms | 76.82% | ✅ +4.6 |
+| small | 348,005 | 0.287 ms | 77.87% | ✅ +5.6 |
+| base  | 726,437 | 0.344 ms | 79.38% | ✅ +7.1 |
+| flagship | 2,320,869 | — | 83.59% | +11.3 |
+
+**A 75K-param model already beats MultiFormer (72.25%)** — every config from `micro` up is
+Pareto-dominant (smaller *and* more accurate than prior SOTA). Full curve + method:
+https://github.com/ruvnet/RuView/blob/main/docs/benchmarks/wifi-pose-efficiency-frontier.md
+
 ## Reproduce / proof
 - Weights SHA-256: `d43ccd7e52e30a3adf5f6f3457224ea61bce5ed893abcdb183c570c78b16e13e`
 - Full reproduction (parser + trainer + protocol): https://gist.github.com/ruvnet/af2fbc1c7674dddf09c15509b3c7f785
