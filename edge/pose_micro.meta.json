@@ -1,0 +1,7 @@
+{
+  "arch": "Micro(d=64,L=1,H=2,graph)",
+  "params": 75237,
+  "torso_pck20": 74.65,
+  "protocol": "MM-Fi random_split seed0",
+  "weights_sha256": "a84c3514d63833fa21ea87ca2a7d0f2237af0fcd7082306c27827d5ec88fea1f"
+}
