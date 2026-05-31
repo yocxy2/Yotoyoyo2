@@ -69,8 +69,12 @@ gap. Adding *more training subjects* saturates fast (8→32 subjects: only +6 pt
 
 **Takeaway:** ship the model + a **~30-second on-site calibration** and reach 72–76% in a brand-new
 room — far cheaper than collecting a giant multi-subject corpus (a few hundred calibration frames beat
-20+ extra training subjects). Cross-*environment* (unseen room *and* people) remains the hard frontier
-(~17%). Full study + reproduction: ADR-150 §3.3–3.4 in the repo.
+20+ extra training subjects). **Cross-*environment* (unseen room *and* people)** is the same story, even more strongly: zero-shot
+is ~unusable (10.6%), but **5 calibration samples/person → 60%**, 200 → 73.1%. An unseen room is one
+coherent shift a few labeled frames pin down — so the biggest zero-shot gap gives the biggest
+calibration gain. **Bottom line: with a tiny in-room calibration there is no unsolved deployment case** —
+any new room or person reaches SOTA-level pose from ~5–200 labeled samples, deployable as an ~11 KB
+per-room LoRA adapter. Full study: ADR-150 §3.3–3.6 in the repo.
 
 ## Efficiency frontier — beats SOTA at a fraction of the size
 
