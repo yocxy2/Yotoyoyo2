@@ -52,6 +52,26 @@ This model reads the **Channel State Information (CSI)** of a WiFi link — the 
 
 *Honest negatives we tested and discarded:* subject-adversarial (DANN), pose-contrastive embeddings, static-clutter removal, multi-task action+pose, bigger models, raw/sanitized phase.
 
+## Real-world deployment: zero-shot vs few-shot calibration
+
+The headline 83.59% is **in-domain** (`random_split`). For a **new person in a new room**
+(cross-subject), honest zero-shot accuracy is **~64%** — and we measured exactly how to close that
+gap. Adding *more training subjects* saturates fast (8→32 subjects: only +6 pts). But a tiny
+**in-room calibration** — a few labeled frames from the deployment site — recovers most of the gap:
+
+| In-room calibration | Frames | Cross-subject PCK@20 |
+|---------------------|-------:|---------------------:|
+| none (zero-shot) | 0 | 63.7% |
+| ~20 frames/person | 160 | 68.1% |
+| **~50 frames/person** | **400** | **72.2%** (≈ prior SOTA) |
+| ~200 frames/person | 1,600 | 76.1% |
+| ~1000 frames/person | 8,000 | 78.3% |
+
+**Takeaway:** ship the model + a **~30-second on-site calibration** and reach 72–76% in a brand-new
+room — far cheaper than collecting a giant multi-subject corpus (a few hundred calibration frames beat
+20+ extra training subjects). Cross-*environment* (unseen room *and* people) remains the hard frontier
+(~17%). Full study + reproduction: ADR-150 §3.3–3.4 in the repo.
+
 ## Efficiency frontier — beats SOTA at a fraction of the size
 
 The 2.32M-param flagship hits 82.69% (single) / 83.59% (ensemble). But for edge deployment,
